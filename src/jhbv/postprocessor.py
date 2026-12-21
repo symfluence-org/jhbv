@@ -8,7 +8,7 @@ Extracts and processes HBV-96 model output for analysis and visualization.
 Uses StandardModelPostProcessor for minimal boilerplate.
 """
 
-from jhbv._symfluence_compat import StandardModelPostProcessor
+from symfluence.core.modeling.base.standard_postprocessor import StandardModelPostProcessor
 
 
 class HBVPostProcessor(StandardModelPostProcessor):

@@ -16,14 +16,11 @@ import pandas as pd
 import xarray as xr
 
 from symfluence.core.constants import UnitConversion, UnitDetectionThresholds
-
-from jhbv._symfluence_compat import (
-    BaseModelPreProcessor,
-    ForcingDataProcessor,
-    SpatialMode,
-    SpatialModeDetectionMixin,
-    create_netcdf_encoding,
-)
+from symfluence.core.modeling.base import BaseModelPreProcessor
+from symfluence.core.modeling.mixins import SpatialModeDetectionMixin
+from symfluence.core.modeling.netcdf_utils import create_netcdf_encoding
+from symfluence.core.modeling.spatial_modes import SpatialMode
+from symfluence.core.modeling.utilities import ForcingDataProcessor
 
 
 class HBVPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # type: ignore[misc]
@@ -755,7 +752,7 @@ class HBVPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # type
         time: pd.DatetimeIndex
     ) -> np.ndarray:
         """Calculate PET using Hamon method."""
-        from jhbv._symfluence_compat import PETCalculatorMixin
+        from symfluence.core.modeling.mixins.pet_calculator import PETCalculatorMixin
 
         self.logger.info("Calculating PET using Hamon method")
 
@@ -780,7 +777,7 @@ class HBVPreProcessor(BaseModelPreProcessor, SpatialModeDetectionMixin):  # type
         time: pd.DatetimeIndex
     ) -> np.ndarray:
         """Calculate PET using Thornthwaite method."""
-        from jhbv._symfluence_compat import PETCalculatorMixin
+        from symfluence.core.modeling.mixins.pet_calculator import PETCalculatorMixin
 
         self.logger.info("Calculating PET using Thornthwaite method")
         lat = self.latitude if self.latitude else 45.0
